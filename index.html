@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scripter OS’s Board of Executors</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5fa;--card:#fff;--tx:#12141c;--mu:#6b7080;--bd:#e2e4ee;--ac:#5b5bf0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0b10;--card:#14161e;--tx:#eef0f8;--mu:#8a8fa3;--bd:#232634;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0b10;--card:#14161e;--tx:#eef0f8;--mu:#8a8fa3;--bd:#232634;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:-30% -30% auto auto;width:70vmax;height:70vmax;background:radial-gradient(circle,rgba(91,91,240,.18),transparent 60%);z-index:-1;animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{to{transform:translate(-25vw,30vh)}}
+main{max-width:920px;margin:auto;padding:40px 18px}
+h1{margin:0;font-size:clamp(28px,7vw,44px);font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,var(--ac),#2bb673,var(--ac));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite}
+@keyframes sh{to{background-position:200%}}
+.mu{color:var(--mu);font-size:13px;margin:6px 0 0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 4px}
+input{flex:1;min-width:180px}input,button{font:inherit;font-size:14px;padding:10px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);transition:all .2s}
+input:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px rgba(91,91,240,.2)}
+button{cursor:pointer}button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--mu);margin:30px 0 10px;display:flex;align-items:center;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.c{position:relative;display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;opacity:0;transform:translateY(14px);animation:in .5s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*60ms);transition:transform .25s,box-shadow .25s,border-color .25s}
+@keyframes in{to{opacity:1;transform:none}}
+a.c:hover{transform:translateY(-4px);border-color:var(--k);box-shadow:0 12px 30px -12px var(--k)}
+.top{display:flex;justify-content:space-between;align-items:center}.c b{font-size:18px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--k);box-shadow:0 0 0 0 var(--k);animation:p 2s infinite}
+@keyframes p{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.dc .dot,.dn .dot{animation:none}
+.up .dot{width:14px;height:14px;background:none;border:2px solid var(--k);border-top-color:transparent;box-shadow:none;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.up .go::after{content:"";animation:dots 1.4s steps(4) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.dn{opacity:.75}
+.meta{display:flex;justify-content:space-between;margin-top:10px;font-size:13px;color:var(--mu)}
+.t{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;color:#fff;background:var(--k)}
+.go{color:var(--k);font-weight:600}
+footer{margin-top:40px;font-size:12px;color:var(--mu)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.c{opacity:1;transform:none}}
+</style></head><body><main>
+<h1>Scripter OS’s Board of Executors</h1>
+<p class="mu">Working &amp; free first. Tap a card to visit its site. <span id="upd"></span></p>
+<div class="bar"><input id="q" placeholder="Search executors…"></div>
+<div class="bar" id="chips"></div>
+<div id="out"></div>
+<footer>Executor sites and downloads often carry malware, so scan everything. Exploiting breaks Roblox’s terms and can get accounts banned.</footer>
+</main>
+<script>
+const S={wf:["Working · Free","#17a35a"],wp:["Working · Paid","#7b4ce0"],up:["Updating · Please wait","#e08e00"],dn:["Down","#dc3a3a"],dc:["Discontinued","#6b7080"]};
+let D=[
+["Delta","Mobile","wf","https://deltaexploits.gg"],
+["Arceus X","Mobile","wf","https://spdmteam.com"],
+["Codex","Mobile","wf","https://www.codex.lol"],
+["Solara","PC","wf","https://getsolara.dev"],
+["Wave","PC","wp","https://getwave.gg"],
+["Potassium","PC","wp","https://www.potassium.pro"],
+["Synapse X","PC","dc"],["Krnl","PC","dc"],["Script-Ware","PC","dc"]];
+let pf="";
+function r(){
+chips.innerHTML=["","PC","Mobile"].map(p=>`<button class="${pf==p?"on":""}" data-p="${p}">${p||"All"}</button>`).join("");
+const qq=q.value.toLowerCase(),L=D.filter(x=>(!pf||x[1]==pf)&&x[0].toLowerCase().includes(qq));let i=0;
+out.innerHTML=Object.keys(S).map(k=>{const g=L.filter(x=>x[2]==k);if(!g.length)return"";return`<h2>${S[k][0]} · ${g.length}</h2><div class="grid">${g.map(x=>{const tag=x[3]?"a":"div";return`<${tag} class="c ${k}" style="--k:${S[k][1]};--i:${i++}" ${x[3]?`href="${x[3]}" target="_blank" rel="noopener noreferrer"`:""}><div class="top"><b>${x[0]}</b><span class="dot"></span></div><div class="meta"><span>${x[1]}</span>${k=="up"?`<span class="go">Updating, wait</span>`:x[3]?`<span class="go">Visit →</span>`:`<span class="t">${S[k][0]}</span>`}</div></${tag}>`}).join("")}</div>`}).join("")||'<p class="mu">Nothing matches.</p>';}
+chips.onclick=e=>{if(e.target.dataset.p!==undefined){pf=e.target.dataset.p;r()}};q.oninput=r;r();
+</script></body></html>
